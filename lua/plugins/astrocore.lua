@@ -1,4 +1,4 @@
-if true then return {} end -- WARN: REMOVE THIS LINE TO ACTIVATE THIS FILE
+-- if true then return {} end -- WARN: REMOVE THIS LINE TO ACTIVATE THIS FILE
 
 -- AstroCore provides a central place to modify mappings, vim options, autocommands, and more!
 -- Configuration documentation can be found with `:h astrocore`
@@ -28,13 +28,17 @@ return {
     filetypes = {
       -- see `:h vim.filetype.add` for usage
       extension = {
-        foo = "fooscript",
+        mdx = "markdown.mdx",
+        qmd = "markdown",
       },
       filename = {
-        [".foorc"] = "fooscript",
+        ["Brewfile"] = "ruby",
+        ["dockerfile"] = "dockerfile",
+        [".yamllint"] = "yaml",
       },
       pattern = {
-        [".*/etc/foo/.*"] = "fooscript",
+        [".*%.tmux.conf"] = "tmux", -- files in dotfiles/tools/tmux/ folder
+        [".env.*"] = "conf",
       },
     },
     -- vim options can be configured here
@@ -42,9 +46,42 @@ return {
       opt = { -- vim.opt.<key>
         relativenumber = true, -- sets vim.opt.relativenumber
         number = true, -- sets vim.opt.number
-        spell = false, -- sets vim.opt.spell
         signcolumn = "yes", -- sets vim.opt.signcolumn to yes
         wrap = false, -- sets vim.opt.wrap
+
+        -- color column
+        colorcolumn = { 100 },
+
+        -- whitespace characters
+        list = true, -- show whitespace characters
+        listchars = { tab = "│→", extends = "⟩", precedes = "⟨", trail = "·", nbsp = "␣", eol = "↲" },
+        showbreak = "↪ ", -- string to put at the start of lines that have been wrapped
+
+        -- swapfile
+        swapfile = false, -- disable swapfile so plugin `willothy/flatten.nvim` can work properly
+
+        -- spellfile
+        spell = true, -- sets vim.opt.spell
+        spelllang = "en_ca",
+        spellfile = vim.fn.expand "~/.config/nvim/spell/en.utf-8.add",
+
+        -- cursor style
+        -- setting cursor style in different modes
+        -- check current guicursor value with command ':set guicursor'
+        -- https://github.com/AstroNvim/AstroNvim/issues/903#issuecomment-1219860755
+        -- https://vim.fandom.com/wiki/Configuring_the_cursor
+        -- i = insert
+        -- v = visual
+        -- c = command
+        -- n = normal
+        -- guicursor = "n-v-c-i-sm:block,ci-ve:ver25,r-cr-o:hor20",
+
+        splitkeep = "screen",
+        conceallevel = 1,
+
+        -- The minimal number of screen columns to keep to the left and to the right of the cursor
+        -- https://unix.stackexchange.com/a/678286/644926
+        sidescrolloff = 50,
       },
       g = { -- vim.g.<key>
         -- configure global vim variables (vim.g)
@@ -79,6 +116,29 @@ return {
 
         -- setting a mapping to false will disable it
         -- ["<C-S>"] = false,
+
+        -- disabled because `obsidian.nvim` plugin uses the which key prefix `<Leader>o
+        -- old keybinding opens the file-explorer
+        ["<Leader>o"] = false,
+      },
+    },
+    -- session management
+    -- powered by https://github.com/stevearc/resession.nvim
+    -- obtained from
+    --    https://docs.astronvim.com/recipes/sessions/
+    sessions = {
+      -- Configure auto saving
+      autosave = {
+        last = true, -- auto save last session
+        cwd = true, -- auto save session for each working directory
+      },
+      -- Patterns to ignore when saving sessions
+      ignore = {
+        dirs = {
+          ".git",
+        }, -- working directories to ignore sessions in
+        filetypes = { "gitcommit", "gitrebase" }, -- filetypes to ignore sessions
+        buftypes = {}, -- buffer types to ignore sessions
       },
     },
   },
