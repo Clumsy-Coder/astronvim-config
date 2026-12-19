@@ -50,7 +50,7 @@ return {
         wrap = false, -- sets vim.opt.wrap
 
         -- color column
-        colorcolumn = { 100 },
+        -- colorcolumn = { 100 },
 
         -- whitespace characters
         list = true, -- show whitespace characters
